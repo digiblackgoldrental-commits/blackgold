@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07080A" />
+  <title>Self Drive Cars in Hyderabad | Rent a Car | BlackGold</title>
+  <meta name="description" content="Rent self drive cars in Hyderabad. Explore SUVs, sedans and hatchbacks with clear rental prices and simple booking through BlackGold Rent A Car." />
+  <link rel="canonical" href="https://blackgoldrentacar.in/" />
+
+  <meta name="geo.region" content="IN-TG" />
+  <meta name="geo.placename" content="Hyderabad" />
+  <meta name="geo.position" content="17.3850;78.4867" />
+  <meta name="ICBM" content="17.3850, 78.4867" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BlackGold Rent A Car" />
+  <meta property="og:title" content="Self Drive Cars in Hyderabad | Rent a Car | BlackGold" />
+  <meta property="og:description" content="Rent self drive cars in Hyderabad. Explore SUVs, sedans and hatchbacks with clear rental prices and simple booking through BlackGold Rent A Car." />
+  <meta property="og:url" content="https://blackgoldrentacar.in/" />
+  <meta property="og:image" content="https://blackgoldrentacar.in/assets/frames/hero/frame_0448.webp" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/brand/blackgold-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..400&family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home-motion.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRental",
+    "name": "BlackGold Rent A Car",
+    "url": "https://blackgoldrentacar.in/",
+    "logo": "https://blackgoldrentacar.in/assets/brand/blackgold-logo.svg",
+    "description": "Self-drive car rental company in Hyderabad serving individuals, families, and businesses since 2013 with 120+ well-maintained vehicles.",
+    "foundingDate": "2013",
+    "areaServed": { "@type": "City", "name": "Hyderabad" },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Hyderabad",
+      "addressRegion": "Telangana",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Film grain overlay (~8fps tile shift, 3.5% opacity) -->
+  <canvas id="grain-canvas" class="film-grain" aria-hidden="true"></canvas>
+
+  <!-- Custom Headlight Cursor (desktop fine pointer only) -->
+  <div id="headlight-cursor" class="headlight-cursor" aria-hidden="true">
+    <span class="headlight-ring"></span>
+    <span class="headlight-dot"></span>
+    <span class="headlight-label"></span>
+  </div>
+
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Preparing your journey">
+    <div class="preloader-inner">
+      <div class="preloader-wordmark display-type">BLACKGOLD</div>
+      <div class="preloader-track" aria-hidden="true">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+      <div class="preloader-meta">
+        <span class="mono-type">PREPARING YOUR JOURNEY</span>
+        <span class="mono-type" id="preloader-counter">000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Transparent Navigation (mix-blend-mode: difference) -->
+  <header id="site-nav" class="site-nav">
+    <a href="index.html" class="nav-brand mono-type" data-cursor="VIEW">BLACKGOLD</a>
+    <nav class="nav-links" aria-label="Primary navigation" id="nav-links"></nav>
+    <button
+      type="button"
+      class="nav-menu-toggle mono-type"
+      id="nav-menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      data-cursor="MENU"
+    >
+      MENU
+    </button>
+  </header>
+
+  <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
+    <nav class="mobile-nav-list" aria-label="Mobile navigation" id="mobile-nav-list"></nav>
+  </div>
+
+  <main id="main-content">
+    <!-- SECTION 01 — HERO (PINNED, 600VH) -->
+    <section id="hero" class="pinned-section" aria-label="BlackGold Night Drive Sequence">
+      <div class="sticky-stage">
+        <canvas id="hero-canvas" class="sequence-canvas" aria-hidden="true"></canvas>
+        <div class="hero-blackout" id="hero-blackout" aria-hidden="true"></div>
+
+        <!-- Left-edge HUD -->
+        <aside class="hero-hud" aria-label="Driving telemetry">
+          <div class="hud-chapter">
+            <span class="hud-tick" aria-hidden="true"></span>
+            <span class="mono-type" id="hud-chapter-label">01/04</span>
+          </div>
+          <div class="hud-metrics">
+            <div class="hud-metric">
+              <span class="mono-type hud-key">SPEED</span>
+              <span class="mono-type hud-val" id="hud-speed">000 KM/H</span>
+            </div>
+            <div class="hud-metric">
+              <span class="mono-type hud-key">DISTANCE</span>
+              <span class="mono-type hud-val" id="hud-distance">0.0 KM</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Scroll-driven hero chapters -->
+        <div class="hero-chapters" id="hero-chapters"></div>
+
+        <div class="pinned-progress-track" aria-hidden="true">
+          <div class="pinned-progress-bar" id="hero-progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 — STATEMENT (WORD-BY-WORD SCROLL REVEAL, 100VH) -->
+    <section id="statement" class="statement-section" aria-labelledby="statement-heading">
+      <div class="statement-inner">
+        <p class="mono-type section-eyebrow" id="statement-label">02 — THE EXPERIENCE</p>
+        <h2 class="display-type statement-headline" id="statement-heading"></h2>
+        <p class="body-type statement-body reveal-block" id="statement-body"></p>
+      </div>
+    </section>
+
+    <!-- SECTION 03 — LOOK CLOSER (PINNED, 350VH) -->
+    <section id="look-closer" class="pinned-section" aria-labelledby="look-title">
+      <div class="sticky-stage" id="look-stage">
+        <canvas id="look-canvas" class="sequence-canvas" aria-hidden="true"></canvas>
+
+        <div class="look-header">
+          <p class="mono-type section-eyebrow" id="look-label">03 — ENGINEERING &amp; CARE</p>
+          <h2 class="display-type look-title" id="look-title"></h2>
+        </div>
+
+        <svg class="look-lines" id="look-lines" aria-hidden="true"></svg>
+        <div class="look-callouts" id="look-callouts"></div>
+        <p class="mono-type look-closing" id="look-closing"></p>
+
+        <div class="pinned-progress-track" aria-hidden="true">
+          <div class="pinned-progress-bar" id="look-progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 — LINEUP (5-SLIDE HOVER ACCORDION, 100VH) -->
+    <section id="lineup" class="lineup-section" aria-labelledby="lineup-heading">
+      <div class="lineup-intro">
+        <div>
+          <p class="mono-type section-eyebrow" id="lineup-eyebrow">03 — THE LINEUP</p>
+          <h2 class="display-type lineup-heading" id="lineup-heading"></h2>
+        </div>
+        <a href="cars.html" class="mono-type lineup-all-link" data-cursor="VIEW">VIEW ALL 15 HYDERABAD CARS →</a>
+      </div>
+
+      <div class="fleet-accordion" id="fleet-accordion"></div>
+    </section>
+
+    <!-- SECTION 05 — RESERVE (100VH) -->
+    <section id="reserve" class="reserve-section" aria-labelledby="reserve-heading">
+      <div class="reserve-inner">
+        <p class="mono-type section-eyebrow" id="reserve-label">05 — RESERVE</p>
+        <h2 class="display-type reserve-heading" id="reserve-heading"></h2>
+        <p class="body-type reserve-body reveal-block" id="reserve-body"></p>
+
+        <button type="button" class="reserve-cta mono-type" data-open-booking data-cursor="RESERVE">
+          <span class="reserve-cta-tick" aria-hidden="true"></span>
+          <span id="reserve-btn-label">RESERVE YOUR BLACKGOLD</span>
+        </button>
+
+        <div class="reserve-secondary-links reveal-block">
+          <a href="cars.html" class="footer-link mono-type" data-cursor="VIEW">EXPLORE 15 MODELS →</a>
+          <a href="#" class="footer-link mono-type" data-wa-link target="_blank" rel="noopener noreferrer" data-cursor="VIEW">WHATSAPP ENQUIRY →</a>
+          <a href="#" class="footer-link mono-type" data-phone-link data-cursor="VIEW">CALL NOW →</a>
+        </div>
+
+        <p class="mono-type reserve-supporting reveal-block" id="reserve-supporting"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <div class="display-type footer-wordmark">BLACKGOLD</div>
+        <p class="body-type footer-tagline">Reliable self-drive car rental services in Hyderabad since 2013.</p>
+      </div>
+
+      <div class="footer-columns">
+        <div>
+          <h3 class="mono-type footer-col-title">EXPLORE</h3>
+          <ul class="footer-list">
+            <li><a href="index.html" class="footer-link mono-type" data-cursor="VIEW">Home</a></li>
+            <li><a href="cars.html" class="footer-link mono-type" data-cursor="VIEW">Cars (15 Models)</a></li>
+            <li><a href="about.html" class="footer-link mono-type" data-cursor="VIEW">About Us</a></li>
+            <li><a href="services.html" class="footer-link mono-type" data-cursor="VIEW">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mono-type footer-col-title">CONTACT</h3>
+          <ul class="footer-list">
+            <li><a href="#" class="footer-link mono-type" data-phone-link id="footer-phone" data-cursor="VIEW">Phone</a></li>
+            <li><a href="#" class="footer-link mono-type" data-wa-link id="footer-wa" target="_blank" rel="noopener noreferrer" data-cursor="VIEW">WhatsApp</a></li>
+            <li><a href="#" class="footer-link mono-type" id="footer-email" data-cursor="VIEW">Email</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mono-type footer-col-title">HYDERABAD</h3>
+          <ul class="footer-list">
+            <li class="mono-type" style="color:var(--fog);" id="footer-address">Hyderabad, Telangana</li>
+            <li class="mono-type" style="color:var(--fog);" id="footer-hours">Working Hours</li>
+            <li><button type="button" class="footer-link mono-type" data-open-legal="privacy" data-cursor="VIEW">Privacy Policy</button></li>
+            <li><button type="button" class="footer-link mono-type" data-open-legal="terms" data-cursor="VIEW">Booking Terms</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="mono-type" id="footer-copyright">Copyright © 2026 BlackGold Rent A Car. All rights reserved.</span>
+      <span class="mono-type">BLACKGOLD RENT A CAR — DRIVE YOUR JOURNEY.</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Bar -->
+  <nav class="mobile-bottom-bar" aria-label="Quick mobile actions">
+    <a href="index.html" class="mobile-bar-item">HOME</a>
+    <a href="cars.html" class="mobile-bar-item">CARS</a>
+    <button type="button" class="mobile-bar-item mobile-bar-item--book" data-open-booking>BOOK</button>
+    <a href="#" class="mobile-bar-item" data-wa-link target="_blank" rel="noopener noreferrer">WHATSAPP</a>
+    <a href="#" class="mobile-bar-item" data-phone-link>CALL</a>
+  </nav>
+
+  <!-- Booking Enquiry Modal -->
+  <div id="booking-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bk-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="mono-type section-eyebrow">BOOKING ENQUIRY · HYDERABAD</p>
+          <h2 class="display-type modal-title" id="bk-title">RESERVE YOUR DRIVE</h2>
+        </div>
+        <button type="button" class="modal-close mono-type" data-close-modal data-cursor="MENU">CLOSE ×</button>
+      </div>
+
+      <form id="booking-enquiry-form" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="bk-name" class="mono-type">FULL NAME *</label>
+            <input type="text" id="bk-name" name="fullName" placeholder="Your full name" required />
+          </div>
+          <div class="form-field">
+            <label for="bk-phone" class="mono-type">MOBILE NUMBER (10 DIGITS) *</label>
+            <input type="tel" id="bk-phone" name="mobile" inputmode="numeric" placeholder="10-digit mobile number" required />
+          </div>
+          <div class="form-field">
+            <label for="bk-area" class="mono-type">PICKUP AREA *</label>
+            <select id="bk-area" name="pickupArea" required></select>
+          </div>
+          <div class="form-field">
+            <label for="bk-vehicle" class="mono-type">PREFERRED VEHICLE *</label>
+            <select id="bk-vehicle" name="vehicle" required></select>
+          </div>
+          <div class="form-field">
+            <label for="bk-pickup-date" class="mono-type">PICKUP DATE *</label>
+            <input type="date" id="bk-pickup-date" name="pickupDate" required />
+          </div>
+          <div class="form-field">
+            <label for="bk-pickup-time" class="mono-type">PICKUP TIME *</label>
+            <input type="time" id="bk-pickup-time" name="pickupTime" value="10:00" required />
+          </div>
+          <div class="form-field">
+            <label for="bk-return-date" class="mono-type">RETURN DATE *</label>
+            <input type="date" id="bk-return-date" name="returnDate" required />
+          </div>
+          <div class="form-field">
+            <label for="bk-return-time" class="mono-type">RETURN TIME *</label>
+            <input type="time" id="bk-return-time" name="returnTime" value="10:00" required />
+          </div>
+          <div class="form-field form-field-full">
+            <label for="bk-message" class="mono-type">ADDITIONAL MESSAGE (OPTIONAL)</label>
+            <textarea id="bk-message" name="message" placeholder="Outstation route, transmission preference, or monthly plan enquiry"></textarea>
+          </div>
+        </div>
+
+        <p class="form-note">Note: This submits a booking enquiry only. Driving licence and ID verification are requested securely only at confirmation.</p>
+        <p class="mono-type form-error" id="bk-error" role="alert" hidden></p>
+
+        <div style="margin-top:24px;">
+          <button type="submit" class="reserve-cta mono-type" data-cursor="RESERVE">
+            <span class="reserve-cta-tick" aria-hidden="true"></span>
+            <span>SEND BOOKING REQUEST</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="bk-success" hidden>
+        <p class="mono-type section-eyebrow" style="color:var(--gold);">ENQUIRY PREPARED</p>
+        <h3 class="display-type modal-title" style="margin-bottom:14px;">THANK YOU.</h3>
+        <p class="body-type" style="margin-bottom:12px;">Thank you. We will reply on WhatsApp soon.</p>
+        <p class="body-type" id="bk-success-detail" style="color:var(--fog);margin-bottom:24px;"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;">
+          <a id="bk-wa-dispatch" class="reserve-cta mono-type" target="_blank" rel="noopener noreferrer" data-cursor="VIEW">
+            <span class="reserve-cta-tick" aria-hidden="true"></span>
+            <span>OPEN WHATSAPP ENQUIRY</span>
+          </a>
+          <button type="button" class="footer-link mono-type" id="bk-reset-btn" data-cursor="MENU">MODIFY ENQUIRY</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Modal -->
+  <div id="legal-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="lm-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="mono-type section-eyebrow" id="lm-updated">BLACKGOLD RENT A CAR</p>
+          <h2 class="display-type modal-title" id="lm-title">POLICY</h2>
+        </div>
+        <button type="button" class="modal-close mono-type" data-close-modal data-cursor="MENU">CLOSE ×</button>
+      </div>
+      <div id="lm-body"></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="home-motion.js"></script>
+</body>
+</html>

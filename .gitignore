@@ -1,0 +1,10 @@
+# macOS metadata
+.DS_Store
+**/.DS_Store
+
+# Original raw source clips and archives (converted WebP assets live in assets/)
+clip-1-ezgif-split/
+clip-2-ezgif-split/
+clip-3-ezgif-split/
+*.zip
+*.mp4
