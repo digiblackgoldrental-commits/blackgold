@@ -302,10 +302,11 @@ a {
   text-align: center;
 }
 
-.preloader-wordmark {
-  font-size: clamp(28px, 4.4vw, 56px);
-  letter-spacing: 0.08em;
-  margin-bottom: 36px;
+.preloader-logo-img {
+  height: clamp(64px, 9vw, 108px);
+  width: auto;
+  margin: 0 auto 30px;
+  object-fit: contain;
 }
 
 .preloader-track {
@@ -354,9 +355,9 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24px clamp(20px, 4vw, 56px);
-  background: transparent;
-  mix-blend-mode: difference;
+  padding: 16px clamp(20px, 4vw, 56px);
+  background-color: rgba(7, 8, 10, 0.72);
+  border-bottom: 1px solid var(--hairline);
   color: var(--bone);
   transform: translateY(0);
   transition: transform 0.5s var(--ease);
@@ -367,8 +368,15 @@ a {
 }
 
 .nav-brand {
-  letter-spacing: 0.18em;
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-logo-img {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
 }
 
 .nav-links {
@@ -1176,14 +1184,50 @@ a {
   border-bottom: 1px solid var(--hairline);
 }
 
-.footer-wordmark {
-  font-size: clamp(24px, 2.8vw, 40px);
-  margin-bottom: 12px;
+.footer-logo-img {
+  height: 62px;
+  width: auto;
+  margin-bottom: 14px;
+  object-fit: contain;
+}
+
+.phone-sep {
+  color: var(--gold);
+  margin: 0 6px;
 }
 
 .footer-tagline {
   color: var(--fog);
   font-size: 14px;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.social-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.social-icon-link:hover {
+  border-color: var(--gold);
+  background-color: var(--gold);
+  color: var(--asphalt);
+}
+
+.social-icon-link svg {
+  width: 18px;
+  height: 18px;
 }
 
 .footer-columns {
@@ -1382,6 +1426,10 @@ a {
 
   .nav-menu-toggle {
     display: inline-block;
+  }
+
+  .nav-logo-img {
+    height: 42px;
   }
 
   .hero-hud {

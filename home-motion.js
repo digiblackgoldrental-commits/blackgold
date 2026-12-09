@@ -183,13 +183,26 @@
     );
     document.querySelectorAll('[data-wa-link]').forEach((a) => (a.href = waGeneral));
     document.querySelectorAll('[data-phone-link]').forEach((a) => (a.href = rootCfg.contact.phoneHref));
-    document.getElementById('footer-phone').textContent = rootCfg.contact.phoneDisplay;
-    document.getElementById('footer-wa').textContent = rootCfg.contact.whatsappDisplay;
+    const phonePrimaryEl = document.getElementById('footer-phone-primary');
+    const phoneSecondaryEl = document.getElementById('footer-phone-secondary');
+    if (phonePrimaryEl) {
+      phonePrimaryEl.textContent = rootCfg.contact.phonePrimary;
+      phonePrimaryEl.href = rootCfg.contact.phoneHref;
+    }
+    if (phoneSecondaryEl) {
+      phoneSecondaryEl.textContent = rootCfg.contact.phoneSecondary;
+      phoneSecondaryEl.href = rootCfg.contact.phoneSecondaryHref;
+    }
+    document.getElementById('footer-wa').textContent = `WhatsApp: ${rootCfg.contact.whatsappDisplay}`;
     document.getElementById('footer-email').textContent = rootCfg.contact.email;
     document.getElementById('footer-email').href = rootCfg.contact.emailHref;
     document.getElementById('footer-address').textContent = rootCfg.contact.address;
     document.getElementById('footer-hours').textContent = rootCfg.contact.workingHours;
     document.getElementById('footer-copyright').textContent = rootCfg.brand.copyright;
+    const igEl = document.getElementById('footer-instagram');
+    const fbEl = document.getElementById('footer-facebook');
+    if (igEl && rootCfg.social?.instagram) igEl.href = rootCfg.social.instagram;
+    if (fbEl && rootCfg.social?.facebook) fbEl.href = rootCfg.social.facebook;
   }
 
   /* --------------------------------------------------------------------------

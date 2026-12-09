@@ -53,6 +53,10 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>',
     close:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    instagram:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>',
+    facebook:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v5h4v-5h3l1-4h-4V8a1 1 0 0 1 1-1Z"/></svg>',
   };
 
   /* --------------------------------------------------------------------------
@@ -68,6 +72,17 @@
   ];
 
   function renderGlobalChrome() {
+    const logoSrc = cfg.brand.logo || 'assets/brand/blackgold-logo.webp';
+    const phoneLinksHtml = `<a href="${esc(cfg.contact.phoneHref)}">${esc(
+      cfg.contact.phonePrimary || cfg.contact.phoneDisplay
+    )}</a>${
+      cfg.contact.phoneSecondary
+        ? `<span class="phone-sep" aria-hidden="true">|</span><a href="${esc(cfg.contact.phoneSecondaryHref)}">${esc(
+            cfg.contact.phoneSecondary
+          )}</a>`
+        : ''
+    }`;
+
     const headerHost = document.getElementById('site-header-host');
     if (headerHost) {
       const isHome = currentPage === 'home';
@@ -76,11 +91,7 @@
         <header class="site-header${isHome ? ' site-header--transparent' : ''}" id="site-header">
           <div class="container header-inner">
             <a href="index.html" class="brand-logo" aria-label="BlackGold Rent A Car Home">
-              <span class="brand-mark" aria-hidden="true">BG</span>
-              <span class="brand-text">
-                <span class="brand-name">BLACK<span>GOLD</span></span>
-                <span class="brand-sub">RENT A CAR</span>
-              </span>
+              <img src="${esc(logoSrc)}" alt="BlackGold Rent A Car" class="brand-logo-img" width="800" height="369" decoding="async" />
             </a>
 
             <nav class="desktop-nav" aria-label="Main navigation">
@@ -126,8 +137,15 @@
             <button type="button" class="btn btn--gold" data-open-booking>BOOK NOW</button>
             <a href="${buildWhatsAppUrl(
               generalWhatsAppMsg()
-            )}" class="btn btn--outline" target="_blank" rel="noopener noreferrer">WHATSAPP ENQUIRY</a>
-            <a href="${esc(cfg.contact.phoneHref)}" class="btn btn--ghost">CALL ${esc(cfg.contact.phoneDisplay)}</a>
+            )}" class="btn btn--outline" target="_blank" rel="noopener noreferrer">WHATSAPP ${esc(cfg.contact.whatsappDisplay)}</a>
+            <a href="${esc(cfg.contact.phoneHref)}" class="btn btn--ghost">CALL ${esc(cfg.contact.phonePrimary || cfg.contact.phoneDisplay)}</a>
+            ${
+              cfg.contact.phoneSecondary
+                ? `<a href="${esc(cfg.contact.phoneSecondaryHref)}" class="btn btn--ghost">TOLL-FREE ${esc(
+                    cfg.contact.phoneSecondary
+                  )}</a>`
+                : ''
+            }
           </div>
         </div>
       `;
@@ -141,14 +159,22 @@
             <div class="footer-grid">
               <div>
                 <a href="index.html" class="brand-logo" aria-label="BlackGold Rent A Car">
-                  <span class="brand-mark" aria-hidden="true">BG</span>
-                  <span class="brand-text">
-                    <span class="brand-name">BLACK<span>GOLD</span></span>
-                    <span class="brand-sub">RENT A CAR</span>
-                  </span>
+                  <img src="${esc(logoSrc)}" alt="BlackGold Rent A Car" class="brand-logo-img" width="800" height="369" loading="lazy" decoding="async" />
                 </a>
                 <p class="footer-desc">${esc(cfg.brand.footerTagline)}</p>
                 <p class="mono text-gold" style="margin-top:18px;">${esc(cfg.brand.motto)}</p>
+                <div class="footer-social" aria-label="Social media">
+                  <a href="${esc(
+                    (cfg.social && cfg.social.instagram) || 'https://www.instagram.com/'
+                  )}" class="social-icon-link" target="_blank" rel="noopener noreferrer" aria-label="Follow BlackGold Rent A Car on Instagram">
+                    ${ICONS.instagram}
+                  </a>
+                  <a href="${esc(
+                    (cfg.social && cfg.social.facebook) || 'https://www.facebook.com/'
+                  )}" class="social-icon-link" target="_blank" rel="noopener noreferrer" aria-label="Follow BlackGold Rent A Car on Facebook">
+                    ${ICONS.facebook}
+                  </a>
+                </div>
               </div>
 
               <div>
@@ -161,7 +187,7 @@
               <div>
                 <h2 class="footer-heading">CONTACT & HOURS</h2>
                 <ul class="footer-contact-list">
-                  <li><strong>PHONE</strong><a href="${esc(cfg.contact.phoneHref)}">${esc(cfg.contact.phoneDisplay)}</a></li>
+                  <li><strong>PHONE</strong><span>${phoneLinksHtml}</span></li>
                   <li><strong>WHATSAPP</strong><a href="${buildWhatsAppUrl(
                     generalWhatsAppMsg()
                   )}" target="_blank" rel="noopener noreferrer">${esc(cfg.contact.whatsappDisplay)}</a></li>
@@ -1224,6 +1250,16 @@
      10. Dynamic Contact Link Hydrator + Scroll Reveal Observer
      -------------------------------------------------------------------------- */
   function hydrateContactBindings() {
+    const phoneLinksHtml = `<a href="${esc(cfg.contact.phoneHref)}">${esc(
+      cfg.contact.phonePrimary || cfg.contact.phoneDisplay
+    )}</a>${
+      cfg.contact.phoneSecondary
+        ? `<span class="phone-sep" aria-hidden="true">|</span><a href="${esc(cfg.contact.phoneSecondaryHref)}">${esc(
+            cfg.contact.phoneSecondary
+          )}</a>`
+        : ''
+    }`;
+    document.querySelectorAll('[data-bind="phone-links"]').forEach((el) => (el.innerHTML = phoneLinksHtml));
     document.querySelectorAll('[data-bind="phone-text"]').forEach((el) => (el.textContent = cfg.contact.phoneDisplay));
     document.querySelectorAll('[data-bind="phone-href"]').forEach((el) => (el.href = cfg.contact.phoneHref));
     document.querySelectorAll('[data-bind="wa-text"]').forEach((el) => (el.textContent = cfg.contact.whatsappDisplay));

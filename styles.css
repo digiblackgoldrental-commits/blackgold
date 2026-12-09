@@ -409,9 +409,24 @@ button {
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
   min-height: 44px;
   flex-shrink: 0;
+}
+
+.brand-logo-img {
+  height: 50px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.site-footer .brand-logo-img {
+  height: 62px;
+}
+
+.phone-sep {
+  color: var(--gold);
+  margin: 0 6px;
 }
 
 .brand-mark {
@@ -2021,6 +2036,35 @@ button {
   max-width: 34ch;
 }
 
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.social-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.social-icon-link:hover {
+  border-color: var(--light-gold);
+  background-color: var(--gold);
+  color: var(--bg);
+}
+
+.social-icon-link svg {
+  width: 18px;
+  height: 18px;
+}
+
 .footer-heading {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -2169,6 +2213,10 @@ button {
 
   .container {
     width: min(var(--container), calc(100% - 32px));
+  }
+
+  .brand-logo-img {
+    height: 42px;
   }
 
   .hero-slider {

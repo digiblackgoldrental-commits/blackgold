@@ -126,6 +126,6 @@ Derived from the verified CC-licensed Wikimedia Commons photographs above:
 All category tiles (1200x800) and section/page banners (1920x850) are derived
 exclusively from the verified Wikimedia Commons photographs listed in Section 1.
 
-4. BRAND LOGO (assets/brand/blackgold-logo.svg)
+4. BRAND LOGO (assets/brand/blackgold-logo.webp & blackgold-logo.png)
 ------------------------------------------------------------------------
-Original vector SVG created for BlackGold Rent A Car.
+Official owner-supplied BlackGold Rent A Car logo, cropped and exported to WebP/PNG.

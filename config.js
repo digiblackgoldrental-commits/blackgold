@@ -16,6 +16,7 @@ window.BLACKGOLD_CONFIG = {
     name: 'BLACKGOLD RENT A CAR',
     shortName: 'BLACKGOLD',
     submark: 'RENT A CAR',
+    logo: 'assets/brand/blackgold-logo.webp',
     footerTagline: 'Reliable car rental services in Hyderabad since 2013.',
     motto: 'BLACKGOLD RENT A CAR — DRIVE YOUR JOURNEY.',
     foundedYear: 2013,
@@ -27,18 +28,26 @@ window.BLACKGOLD_CONFIG = {
   },
 
   contact: {
-    phoneDisplay: '[INSERT BUSINESS PHONE NUMBER]',
-    phoneHref: 'tel:+910000000000', // [INSERT BUSINESS PHONE NUMBER]
-    whatsappDisplay: '[INSERT BUSINESS WHATSAPP NUMBER]',
-    whatsappNumber: '910000000000', // [INSERT BUSINESS WHATSAPP NUMBER — digits with country code]
-    email: '[INSERT BUSINESS EMAIL]',
-    emailHref: 'mailto:info@blackgoldrentacar.in', // [INSERT BUSINESS EMAIL]
-    address: '[CONFIRM FULL BUSINESS ADDRESS], Hyderabad, Telangana, India',
-    workingHours: '[CONFIRM WORKING HOURS]',
-    googleMapsLink: 'https://www.google.com/maps/search/?api=1&query=Hyderabad+Telangana+India', // [INSERT MAP LINK]
-    googleMapsEmbedUrl: 'https://www.google.com/maps?q=Hyderabad,+Telangana,+India&output=embed', // [INSERT EMBED URL]
+    phoneDisplay: '9985699850 | 18002966007',
+    phonePrimary: '9985699850',
+    phoneSecondary: '18002966007',
+    phoneHref: 'tel:+919985699850',
+    phoneSecondaryHref: 'tel:18002966007',
+    whatsappDisplay: '9985699850',
+    whatsappNumber: '919985699850',
+    email: 'blackgoldrentacar@gmail.com',
+    emailHref: 'mailto:blackgoldrentacar@gmail.com',
+    address: 'Banjara Hills, Hyderabad, Telangana, India',
+    workingHours: '8:30 AM - 11:30 PM',
+    googleMapsLink: 'https://www.google.com/maps/search/?api=1&query=Banjara+Hills+Hyderabad+Telangana+India',
+    googleMapsEmbedUrl: 'https://www.google.com/maps?q=Banjara+Hills,+Hyderabad,+Telangana,+India&output=embed',
     googleBusinessProfileUrl:
-      'https://www.google.com/maps/search/?api=1&query=BlackGold+Rent+A+Car+Hyderabad', // [INSERT GOOGLE BUSINESS PROFILE URL]
+      'https://www.google.com/maps/search/?api=1&query=BlackGold+Rent+A+Car+Banjara+Hills+Hyderabad',
+  },
+
+  social: {
+    instagram: 'https://www.instagram.com/blackgoldrental/?hl=en',
+    facebook: 'https://www.facebook.com/profile.php?id=61596719867133',
   },
 
   policies: {
@@ -124,7 +133,7 @@ window.BLACKGOLD_CONFIG = {
       headline: 'YOUR CAR. YOUR DATES.',
       text: 'Planning a longer journey? Ask about our monthly rental plans.',
       ctaLabel: 'CALL NOW',
-      ctaHref: 'tel:+910000000000',
+      ctaHref: 'tel:+919985699850',
       isCallCta: true,
       image: 'assets/hero/hero-monthly.webp',
       alt: 'Mahindra XUV700 available for monthly self-drive rental plans in Hyderabad',
