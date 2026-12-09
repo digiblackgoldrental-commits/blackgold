@@ -91,7 +91,7 @@
         <header class="site-header${isHome ? ' site-header--transparent' : ''}" id="site-header">
           <div class="container header-inner">
             <a href="index.html" class="brand-logo" aria-label="BlackGold Rent A Car Home">
-              <img src="${esc(logoSrc)}" alt="BlackGold Rent A Car" class="brand-logo-img" width="800" height="369" decoding="async" />
+              <img src="${esc(logoSrc)}" alt="BlackGold Rent A Car" class="brand-logo-img" width="800" height="291" decoding="async" />
             </a>
 
             <nav class="desktop-nav" aria-label="Main navigation">
@@ -159,7 +159,7 @@
             <div class="footer-grid">
               <div>
                 <a href="index.html" class="brand-logo" aria-label="BlackGold Rent A Car">
-                  <img src="${esc(logoSrc)}" alt="BlackGold Rent A Car" class="brand-logo-img" width="800" height="369" loading="lazy" decoding="async" />
+                  <img src="${esc(logoSrc)}" alt="BlackGold Rent A Car" class="brand-logo-img" width="800" height="291" loading="lazy" decoding="async" />
                 </a>
                 <p class="footer-desc">${esc(cfg.brand.footerTagline)}</p>
                 <p class="mono text-gold" style="margin-top:18px;">${esc(cfg.brand.motto)}</p>
@@ -423,7 +423,7 @@
       <article class="car-card reveal" data-vehicle-id="${esc(v.id)}">
         <div class="car-media">
           <button type="button" class="car-media-btn" data-open-vehicle="${esc(v.id)}" aria-label="View details for ${esc(v.name)}">
-            <img src="${esc(v.image)}" alt="${esc(v.alt)}" width="1200" height="800" loading="lazy" decoding="async" />
+            <img src="${esc(v.image)}?v=20261209b" alt="${esc(v.alt)}" width="1200" height="800" loading="lazy" decoding="async" />
           </button>
           ${getAvailabilityBadgeHtml(v)}
         </div>
@@ -443,7 +443,7 @@
           </div>
 
           <div class="car-specs">
-            <div class="car-spec"><span class="car-spec-k">SEATS</span><span class="car-spec-v">${esc(v.seats)} Seats</span></div>
+            <div class="car-spec"><span class="car-spec-k">SEATS</span><span class="car-spec-v">${esc(v.seatsDisplay || `${v.seats} Seater`)}</span></div>
             <div class="car-spec"><span class="car-spec-k">FUEL</span><span class="car-spec-v">${esc(v.fuel)}</span></div>
             <div class="car-spec"><span class="car-spec-k">TRANSMISSION</span><span class="car-spec-v">${esc(v.transmission)}</span></div>
             <div class="car-spec"><span class="car-spec-k">DAILY LIMIT</span><span class="car-spec-v">${esc(v.kmLimit)}</span></div>
@@ -455,16 +455,7 @@
             }
           </div>
 
-          ${
-            compact
-              ? ''
-              : `<div class="car-rates-row">
-                   <div class="car-rate-item"><span class="car-rate-k">DAILY</span><span class="car-rate-v">${esc(v.dailyPrice)}</span></div>
-                   <div class="car-rate-item"><span class="car-rate-k">WEEKLY</span><span class="car-rate-v">${esc(v.weeklyPrice)}</span></div>
-                   <div class="car-rate-item"><span class="car-rate-k">MONTHLY</span><span class="car-rate-v">${esc(v.monthlyPrice)}</span></div>
-                 </div>
-                 <p class="car-desc-excerpt">${esc(v.description)}</p>`
-          }
+          ${compact ? '' : `<p class="car-desc-excerpt">${esc(v.description)}</p>`}
 
           ${
             isBooked
@@ -498,24 +489,18 @@
     const waUrl = buildWhatsAppUrl(vehicleWhatsAppMsg(v.name, pickupVal, returnVal));
 
     document.getElementById('vm-body').innerHTML = `
-      <img class="vehicle-detail-img" src="${esc(v.image)}" alt="${esc(v.alt)}" width="1200" height="800" />
+      <img class="vehicle-detail-img" src="${esc(v.image)}?v=20261209b" alt="${esc(v.alt)}" width="1200" height="800" />
       <p style="margin:0;color:var(--text);font-size:15px;line-height:1.7;">${esc(v.description)}</p>
 
       <div class="car-specs">
-        <div class="car-spec"><span class="car-spec-k">SEATING CAPACITY</span><span class="car-spec-v">${esc(v.seats)} Seats</span></div>
+        <div class="car-spec"><span class="car-spec-k">SEATING CAPACITY</span><span class="car-spec-v">${esc(v.seatsDisplay || `${v.seats} Seater`)}</span></div>
         <div class="car-spec"><span class="car-spec-k">FUEL TYPE</span><span class="car-spec-v">${esc(v.fuel)}</span></div>
         <div class="car-spec"><span class="car-spec-k">TRANSMISSION</span><span class="car-spec-v">${esc(v.transmission)}</span></div>
+        <div class="car-spec"><span class="car-spec-k">DAILY RENTAL PRICE</span><span class="car-spec-v text-gold">${esc(v.dailyPrice)} / day</span></div>
         <div class="car-spec"><span class="car-spec-k">DAILY KILOMETRE LIMIT</span><span class="car-spec-v">${esc(v.kmLimit)}</span></div>
         <div class="car-spec"><span class="car-spec-k">SECURITY DEPOSIT</span><span class="car-spec-v">${esc(v.deposit)}</span></div>
         <div class="car-spec"><span class="car-spec-k">FUEL CONDITIONS</span><span class="car-spec-v">${esc(v.fuelPolicy)}</span></div>
         <div class="car-spec"><span class="car-spec-k">EXTRA KILOMETRES</span><span class="car-spec-v">${esc(cfg.policies.extraKmCharge)}</span></div>
-        <div class="car-spec"><span class="car-spec-k">LATE RETURN</span><span class="car-spec-v">${esc(cfg.policies.lateReturnCharge)}</span></div>
-      </div>
-
-      <div class="car-rates-row">
-        <div class="car-rate-item"><span class="car-rate-k">DAILY RENTAL</span><span class="car-rate-v">${esc(v.dailyPrice)}</span></div>
-        <div class="car-rate-item"><span class="car-rate-k">WEEKLY RENTAL</span><span class="car-rate-v">${esc(v.weeklyPrice)}</span></div>
-        <div class="car-rate-item"><span class="car-rate-k">MONTHLY RENTAL</span><span class="car-rate-v">${esc(v.monthlyPrice)}</span></div>
       </div>
 
       <div class="btn-group">
@@ -1055,7 +1040,6 @@
         if (activeCategory !== 'all' && v.category !== activeCategory) return false;
         if (seatFilter !== 'all') {
           if (seatFilter === '7' && v.seats < 6) return false;
-          if (seatFilter === '5' && v.seats !== 5) return false;
           if (seatFilter === '4' && v.seats !== 4) return false;
         }
         if (fuelFilter !== 'all' && !(v.fuelFilter || []).includes(fuelFilter)) return false;
@@ -1077,7 +1061,7 @@
             <h3>No cars match your selection.</h3>
             <p>Try another category or contact us on WhatsApp and our Hyderabad team will help you find the right vehicle.</p>
             <div class="btn-group btn-group--center">
-              <button type="button" class="btn btn--outline" id="empty-reset-btn">SHOW ALL 15 VEHICLES</button>
+              <button type="button" class="btn btn--outline" id="empty-reset-btn">SHOW ALL 17 VEHICLES</button>
               <a href="${buildWhatsAppUrl(
                 generalWhatsAppMsg()
               )}" class="btn btn--gold" target="_blank" rel="noopener noreferrer">CONTACT ON WHATSAPP</a>

@@ -1,131 +1,48 @@
 BLACKGOLD RENT A CAR — IMAGE SOURCES, LICENCES & CREDITS
 ========================================================================
-All external vehicle photographs below are sourced from Wikimedia Commons
-under commercial-use-permitted Creative Commons licences (CC BY / CC BY-SA).
-No competing rental sites, copyrighted dealership photos, or watermarked
-images were used. Retain attribution per CC BY / CC BY-SA licence terms.
 
-1. FLEET VEHICLE PHOTOGRAPHS (assets/fleet/*.webp — 1200x800, 3:2 WebP)
+1. OFFICIAL OWNER-SUPPLIED FLEET PHOTOGRAPHS (BlackGold_Car_Rental_Price_Catalog.pdf)
 ------------------------------------------------------------------------
-01. Hyundai Venue
-    Local file : assets/fleet/hyundai-venue-rent-hyderabad.webp
-    Source file: File:2022 Hyundai Venue 1.6AT (QX) yellow front view in Brunei.jpg
-    Source URL : https://commons.wikimedia.org/wiki/File%3A2022_Hyundai_Venue_1.6AT_%28QX%29_yellow_front_view_in_Brunei.jpg
-    Author     : AIMHO'S REBELLION 8490s
-    Licence    : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+Extracted directly from the official BlackGold Rent A Car vehicle catalog
+and formatted to consistent 1200x800 (3:2) WebP on #0B0B0C background:
 
-02. Hyundai Creta
-    Local file : assets/fleet/hyundai-creta-rent-hyderabad.webp
-    Source file: File:2021 Hyundai Creta 1.5 Value (Chile) front view.jpg
-    Source URL : https://commons.wikimedia.org/wiki/File%3A2021_Hyundai_Creta_1.5_Value_%28Chile%29_front_view.jpg
-    Author     : RL GNZLZ
-    Licence    : CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+01. Hyundai Venue              -> assets/fleet/hyundai-venue-rent-hyderabad.webp
+02. Hyundai Creta              -> assets/fleet/hyundai-creta-rent-hyderabad.webp
+03. Kia Seltos                 -> assets/fleet/kia-seltos-rent-hyderabad.webp
+04. Toyota Urban Cruiser       -> assets/fleet/toyota-urban-cruiser-rent-hyderabad.webp
+05. Mahindra XUV700            -> assets/fleet/mahindra-xuv700-rent-hyderabad.webp
+06. Toyota Innova Crysta       -> assets/fleet/toyota-innova-crysta-rent-hyderabad.webp
+07. Kia Carens                 -> assets/fleet/kia-carens-rent-hyderabad.webp
+08. Maruti Suzuki XL6          -> assets/fleet/maruti-xl6-rent-hyderabad.webp
+09. Maruti Suzuki Ertiga       -> assets/fleet/maruti-ertiga-rent-hyderabad.webp
+10. Kia Carnival               -> assets/fleet/kia-carnival-rent-hyderabad.webp
+11. Maruti Swift Dzire         -> assets/fleet/maruti-swift-dzire-rent-hyderabad.webp
+12. Maruti Suzuki Baleno (2023)-> assets/fleet/maruti-baleno-rent-hyderabad.webp
+13. Maruti Suzuki Swift (2024) -> assets/fleet/maruti-swift-rent-hyderabad.webp
 
-03. Kia Seltos
-    Local file : assets/fleet/kia-seltos-rent-hyderabad.webp
-    Source file: File:Kia Seltos IMG 9152.jpg
-    Source URL : https://commons.wikimedia.org/wiki/File%3AKia_Seltos_IMG_9152.jpg
-    Author     : Alexander-93
-    Licence    : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-
-04. Toyota Urban Cruiser
-    Local file : assets/fleet/toyota-urban-cruiser-rent-hyderabad.webp
-    Source file: File:Toyota Urban Cruiser Hyryder strong hybrid, Goa, India.jpg
-    Source URL : https://commons.wikimedia.org/wiki/File%3AToyota_Urban_Cruiser_Hyryder_strong_hybrid%2C_Goa%2C_India.jpg
-    Author     : Tannerdhi
-    Licence    : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-
-05. Mahindra XUV700
-    Local file : assets/fleet/mahindra-xuv700-rent-hyderabad.webp
-    Source file: File:2021 Mahindra XUV700 2.2 AX7 (India) front view.png
-    Source URL : https://commons.wikimedia.org/wiki/File%3A2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png
-    Author     : DriveSpark
-    Licence    : CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
-
-06. Toyota Innova Crysta
-    Local file : assets/fleet/toyota-innova-crysta-rent-hyderabad.webp
-    Source file: File:Toyota Innova Crysta 2.4 Z front right.jpg
-    Source URL : https://commons.wikimedia.org/wiki/File%3AToyota_Innova_Crysta_2.4_Z_front_right.jpg
-    Author     : Premnath Kudva
-    Licence    : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-
-07. Kia Carens
-    Local file : assets/fleet/kia-carens-rent-hyderabad.webp
-    Source file: File:2022 Kia Carens 1.4 Premiere (Indonesia) front view.jpg
-    Source URL : https://commons.wikimedia.org/wiki/File%3A2022_Kia_Carens_1.4_Premiere_%28Indonesia%29_front_view.jpg
-    Author     : Andra Febrian
-    Licence    : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-
-08. Maruti Suzuki XL6
-    Local file : assets/fleet/maruti-xl6-rent-hyderabad.webp
-    Source file: File:Maruti Suzuki XL6 (side).jpg
-    Source URL : https://commons.wikimedia.org/wiki/File%3AMaruti_Suzuki_XL6_%28side%29.jpg
-    Author     : Agratsa
-    Licence    : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-
-09. Maruti Suzuki Ertiga
-    Local file : assets/fleet/maruti-ertiga-rent-hyderabad.webp
-    Source file: File:Suzuki Ertiga NC FL 1.5 GLX Hybrid Snow White Pearl.jpg
-    Source URL : https://commons.wikimedia.org/wiki/File%3ASuzuki_Ertiga_NC_FL_1.5_GLX_Hybrid_Snow_White_Pearl.jpg
-    Author     : Ethan Llamas
-    Licence    : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-
-10. Toyota Fortuner
+2. REMAINING FLEET PHOTOGRAPHS (Wikimedia Commons, Commercial CC-BY-SA 4.0)
+------------------------------------------------------------------------
+14. Toyota Fortuner
     Local file : assets/fleet/toyota-fortuner-rent-hyderabad.webp
     Source file: File:Toyota Fortuner (AN160) Front.jpg
-    Source URL : https://commons.wikimedia.org/wiki/File%3AToyota_Fortuner_%28AN160%29_Front.jpg
-    Author     : M.rJirapat
+    Source URL : https://commons.wikimedia.org/wiki/File:Toyota_Fortuner_(AN160)_Front.jpg
     Licence    : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
 
-11. Kia Carnival
-    Local file : assets/fleet/kia-carnival-rent-hyderabad.webp
-    Source file: File:KIA CARNIVAL (KA4) China (5).jpg
-    Source URL : https://commons.wikimedia.org/wiki/File%3AKIA_CARNIVAL_%28KA4%29_China_%285%29.jpg
-    Author     : Dinkun Chen
-    Licence    : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-
-12. Mahindra Thar
+15. Mahindra Thar
     Local file : assets/fleet/mahindra-thar-rent-hyderabad.webp
     Source file: File:Mahindra Thar Photoshoot at Perupalem Beach (West Godavari District, AP, India) Djdavid.jpg
-    Source URL : https://commons.wikimedia.org/wiki/File%3AMahindra_Thar_Photoshoot_at_Perupalem_Beach_%28West_Godavari_District%2C_AP%2C_India%29_Djdavid.jpg
-    Author     : DjDavid1998
+    Source URL : https://commons.wikimedia.org/wiki/File:Mahindra_Thar_Photoshoot_at_Perupalem_Beach_(West_Godavari_District,_AP,_India)_Djdavid.jpg
     Licence    : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
 
-13. Maruti Swift Dzire
-    Local file : assets/fleet/maruti-swift-dzire-rent-hyderabad.webp
-    Source file: File:MIAS 2025 - All-new Suzuki Dzire Hybrid 01.jpg
-    Source URL : https://commons.wikimedia.org/wiki/File%3AMIAS_2025_-_All-new_Suzuki_Dzire_Hybrid_01.jpg
-    Author     : Ethan Llamas
-    Licence    : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+16. MG Hector & 17. Tata Punch EV (Custom BlackGold Studio Catalog Renders)
+    Local files: assets/fleet/mg-hector-rent-hyderabad.webp, assets/fleet/tata-punch-ev-rent-hyderabad.webp
 
-14. Maruti Suzuki Baleno (2023)
-    Local file : assets/fleet/maruti-baleno-rent-hyderabad.webp
-    Source file: File:2022 Maruti Suzuki Baleno Alpha (India) front view.jpg
-    Source URL : https://commons.wikimedia.org/wiki/File%3A2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg
-    Author     : Milind Kwatra
-    Licence    : CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
-
-15. Maruti Suzuki Swift (2024)
-    Local file : assets/fleet/maruti-swift-rent-hyderabad.webp
-    Source file: File:Suzuki Swift (2024) hybrid IMG 1873.jpg
-    Source URL : https://commons.wikimedia.org/wiki/File%3ASuzuki_Swift_%282024%29_hybrid_IMG_1873.jpg
-    Author     : Alexander-93
-    Licence    : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-
-2. HERO SLIDES (assets/hero/*.webp — 1920x900 WebP)
-------------------------------------------------------------------------
-Derived from the verified CC-licensed Wikimedia Commons photographs above:
-- hero-hyderabad-main.webp : derived from Kia Carnival (KA4) photograph above
-- hero-suv.webp            : derived from Kia Seltos photograph above
-- hero-offroad.webp        : derived from Mahindra Thar photograph above
-- hero-family.webp         : derived from Toyota Innova Crysta photograph above
-- hero-monthly.webp        : derived from Mahindra XUV700 photograph above
-
-3. CATEGORY TILES & SECTION BANNERS (assets/categories/*.webp, assets/sections/*.webp)
-------------------------------------------------------------------------
-All category tiles (1200x800) and section/page banners (1920x850) are derived
-exclusively from the verified Wikimedia Commons photographs listed in Section 1.
-
-4. BRAND LOGO (assets/brand/blackgold-logo.webp & blackgold-logo.png)
+3. BRAND LOGO (assets/brand/blackgold-logo.webp & blackgold-logo.png)
 ------------------------------------------------------------------------
 Official owner-supplied BlackGold Rent A Car logo, cropped and exported to WebP/PNG.
+
+4. HOMEPAGE MOTION SEQUENCES & STUDIO LINEUP
+------------------------------------------------------------------------
+- assets/frames/hero/ & hero-mobile/       : converted from owner-supplied clip-1/2/3 frames
+- assets/frames/experience/ & -mobile/     : converted from owner-supplied clip-3 frames
+- assets/cars/*.webp                       : BlackGold studio side-profile renders

@@ -582,6 +582,11 @@ a {
   pointer-events: none;
 }
 
+.hero-chapter[data-chapter-index='1'] .display-type {
+  font-size: clamp(24px, 3.6vw, 56px);
+  line-height: 1.08;
+}
+
 .hero-chapter-bottom {
   display: flex;
   flex-direction: column;
