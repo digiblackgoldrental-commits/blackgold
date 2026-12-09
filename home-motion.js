@@ -177,7 +177,10 @@
     document.getElementById('reserve-btn-label').textContent = cfg.reserve.buttonLabel;
     document.getElementById('reserve-supporting').textContent = cfg.reserve.supporting;
 
-    // Bind dynamic contact links (WhatsApp, Phone, Email, Address, Hours)
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
     const waGeneral = buildWaUrl(
       'Hello BlackGold Rent A Car, I would like to enquire about renting a self-drive car in Hyderabad.'
     );
@@ -193,12 +196,15 @@
       phoneSecondaryEl.textContent = rootCfg.contact.phoneSecondary;
       phoneSecondaryEl.href = rootCfg.contact.phoneSecondaryHref;
     }
-    document.getElementById('footer-wa').textContent = `WhatsApp: ${rootCfg.contact.whatsappDisplay}`;
-    document.getElementById('footer-email').textContent = rootCfg.contact.email;
-    document.getElementById('footer-email').href = rootCfg.contact.emailHref;
-    document.getElementById('footer-address').textContent = rootCfg.contact.address;
-    document.getElementById('footer-hours').textContent = rootCfg.contact.workingHours;
-    document.getElementById('footer-copyright').textContent = rootCfg.brand.copyright;
+    setText('footer-wa', `WhatsApp: ${rootCfg.contact.whatsappDisplay}`);
+    const emailEl = document.getElementById('footer-email');
+    if (emailEl) {
+      emailEl.textContent = rootCfg.contact.email;
+      emailEl.href = rootCfg.contact.emailHref;
+    }
+    setText('footer-address', rootCfg.contact.address);
+    setText('footer-hours', rootCfg.contact.workingHours);
+    setText('footer-copyright', rootCfg.brand.copyright);
     const igEl = document.getElementById('footer-instagram');
     const fbEl = document.getElementById('footer-facebook');
     if (igEl && rootCfg.social?.instagram) igEl.href = rootCfg.social.instagram;
@@ -433,6 +439,14 @@
       requested[idx] = true;
 
       return new Promise((resolve) => {
+        let settled = false;
+        const finishOnce = (val) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(val);
+        };
+        const timer = setTimeout(() => finishOnce(null), 5000);
         const img = new Image();
         img.decoding = 'async';
         img.onload = () => {
@@ -440,12 +454,12 @@
             store[idx] = img;
             loaded[idx] = true;
             if (Math.round(this.current) === idx || this.lastDrawnIdx === -1) this.forceRedraw();
-            resolve(img);
+            finishOnce(img);
           };
           if (typeof img.decode === 'function') img.decode().then(done).catch(done);
           else done();
         };
-        img.onerror = () => resolve(null);
+        img.onerror = () => finishOnce(null);
         img.src = this.getFrameUrl(idx, mobile);
       });
     }
@@ -548,7 +562,10 @@
     const counter = document.getElementById('preloader-counter');
     const mobile = isMobileViewport();
 
+    let preloaderFinished = false;
     const finishPreloader = () => {
+      if (preloaderFinished) return;
+      preloaderFinished = true;
       bar.style.transform = 'scaleX(1)';
       counter.textContent = '100';
       preloader.classList.add('is-flash');
@@ -560,11 +577,20 @@
       return;
     }
 
+    // Failsafe: never allow the preloader to block desktop/slow connections past 4s
+    const failsafeTimer = setTimeout(() => {
+      heroPlayer.forceRedraw();
+      finishPreloader();
+    }, 4000);
+
     const initialCount = Math.min(cfg.preloader.initialHeroFrames, cfg.sequences.hero.frameCount);
     await heroPlayer.loadRange(0, initialCount - 1, mobile, 6, (pct) => {
-      bar.style.transform = `scaleX(${pct})`;
-      counter.textContent = padNum(Math.round(pct * 100), 3);
+      if (!preloaderFinished) {
+        bar.style.transform = `scaleX(${pct})`;
+        counter.textContent = padNum(Math.round(pct * 100), 3);
+      }
     });
+    clearTimeout(failsafeTimer);
     heroPlayer.drawFrame(0);
     finishPreloader();
 
