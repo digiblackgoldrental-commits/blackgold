@@ -428,7 +428,7 @@
 
     getFrameUrl(idx, mobile) {
       const base = mobile ? this.cfg.mobilePath : this.cfg.desktopPath;
-      return `${base}${padNum(idx + 1, this.cfg.padLength)}${this.cfg.extension}`;
+      return `${base}${padNum(idx + 1, this.cfg.padLength)}${this.cfg.extension}?v=20261210`;
     }
 
     loadFrame(idx, mobile) {
