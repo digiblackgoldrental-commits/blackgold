@@ -201,7 +201,7 @@
             <div class="footer-bottom">
               <span>${esc(cfg.brand.copyright)}</span>
               <div class="footer-legal">
-                <button type="button" class="footer-link-btn" data-open-legal="privacy">Privacy Policy</button>
+                <a href="privacy-policy.html" class="footer-link-btn">Privacy Policy</a>
                 <span aria-hidden="true">|</span>
                 <button type="button" class="footer-link-btn" data-open-legal="terms">Booking Terms</button>
               </div>
