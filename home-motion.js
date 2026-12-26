@@ -44,23 +44,32 @@
      1. Populate Motion Home DOM
      -------------------------------------------------------------------------- */
   function populateHome() {
-    // Nav
+    // Nav (with phone icon + 9985699850 directly before CARS)
+    const phoneIconSvg =
+      '<svg class="nav-phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>';
+    const phoneNumber = rootCfg.contact.phonePrimary || '9985699850';
+    const phoneHref = rootCfg.contact.phoneHref || 'tel:+919985699850';
+    const navPhoneDesktopHtml = `<a href="${esc(phoneHref)}" class="nav-link nav-phone-link mono-type" data-cursor="VIEW" aria-label="Call BlackGold Rent A Car ${esc(phoneNumber)}">${phoneIconSvg}<span>${esc(phoneNumber)}</span></a>`;
+    const navPhoneMobileHtml = `<a href="${esc(phoneHref)}" class="mobile-nav-link nav-phone-link mono-type" aria-label="Call BlackGold Rent A Car ${esc(phoneNumber)}">${phoneIconSvg}<span>${esc(phoneNumber)}</span></a>`;
+
     const navLinks = document.getElementById('nav-links');
     const mobNav = document.getElementById('mobile-nav-list');
-    navLinks.innerHTML = cfg.nav
-      .map(
-        (item) =>
-          `<a href="${esc(item.href)}" class="nav-link mono-type" data-cursor="${esc(item.cursor || 'VIEW')}">${esc(
-            item.label
-          )}</a>`
-      )
-      .join('');
-    mobNav.innerHTML = [
-      { label: 'HOME', href: 'index.html' },
-      ...cfg.nav,
-    ]
-      .map((item) => `<a href="${esc(item.href)}" class="mobile-nav-link mono-type">${esc(item.label)}</a>`)
-      .join('');
+    navLinks.innerHTML =
+      navPhoneDesktopHtml +
+      cfg.nav
+        .map(
+          (item) =>
+            `<a href="${esc(item.href)}" class="nav-link mono-type" data-cursor="${esc(item.cursor || 'VIEW')}">${esc(
+              item.label
+            )}</a>`
+        )
+        .join('');
+    mobNav.innerHTML =
+      `<a href="index.html" class="mobile-nav-link mono-type">HOME</a>` +
+      navPhoneMobileHtml +
+      cfg.nav
+        .map((item) => `<a href="${esc(item.href)}" class="mobile-nav-link mono-type">${esc(item.label)}</a>`)
+        .join('');
 
     // Section heights
     const heroSection = document.getElementById('hero');
@@ -664,12 +673,6 @@
   }
 
   function onScroll() {
-    const y = window.scrollY;
-    const delta = y - lastScrollY;
-    if (y > 90 && delta > 4) siteNav.classList.add('is-hidden');
-    else if (delta < -4 || y <= 90) siteNav.classList.remove('is-hidden');
-    lastScrollY = y;
-
     if (isReducedMotion()) return;
 
     // Hero

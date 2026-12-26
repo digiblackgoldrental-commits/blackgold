@@ -351,20 +351,14 @@ a {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 700;
+  z-index: 800;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 16px clamp(20px, 4vw, 56px);
-  background-color: rgba(7, 8, 10, 0.72);
+  background-color: rgba(7, 8, 10, 0.92);
   border-bottom: 1px solid var(--hairline);
   color: var(--bone);
-  transform: translateY(0);
-  transition: transform 0.5s var(--ease);
-}
-
-.site-nav.is-hidden {
-  transform: translateY(-100%);
 }
 
 .nav-brand {
@@ -389,6 +383,23 @@ a {
   position: relative;
   padding: 4px 0;
   color: var(--bone);
+}
+
+.nav-phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.nav-phone-icon {
+  width: 17px;
+  height: 17px;
+  color: var(--gold);
+  flex-shrink: 0;
 }
 
 .nav-link::after {

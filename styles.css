@@ -522,6 +522,21 @@ button {
   transform: scaleX(1);
 }
 
+.nav-phone-link {
+  gap: 8px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.nav-phone-link svg {
+  width: 17px;
+  height: 17px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
 .header-actions {
   display: flex;
   align-items: center;

@@ -97,12 +97,17 @@
             <nav class="desktop-nav" aria-label="Main navigation">
               <ul class="nav-list">
                 ${navItems
-                  .map(
-                    (n) =>
-                      `<li><a href="${n.href}" class="nav-link${
-                        currentPage === n.id ? ' is-active' : ''
-                      }"${currentPage === n.id ? ' aria-current="page"' : ''}>${n.label}</a></li>`
-                  )
+                  .map((n) => {
+                    const phoneItem =
+                      n.id === 'cars'
+                        ? `<li><a href="${esc(cfg.contact.phoneHref)}" class="nav-link nav-phone-link" aria-label="Call BlackGold Rent A Car ${esc(
+                            cfg.contact.phonePrimary || '9985699850'
+                          )}">${ICONS.phone}<span>${esc(cfg.contact.phonePrimary || '9985699850')}</span></a></li>`
+                        : '';
+                    return `${phoneItem}<li><a href="${n.href}" class="nav-link${
+                      currentPage === n.id ? ' is-active' : ''
+                    }"${currentPage === n.id ? ' aria-current="page"' : ''}>${n.label}</a></li>`;
+                  })
                   .join('')}
               </ul>
             </nav>
